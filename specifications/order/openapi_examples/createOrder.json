@@ -47,8 +47,12 @@
     },
     {
       "type": "http",
-      "wait": "PT4S",
+      "wait": "PT1S",
       "timeout": "PT2S",
+      "retry": {
+        "max-attempts": 5,
+        "delay": "PT2S"
+      },
       "http-request": {
         "method": "GET",
         "baseUrl": "${SPECMATIC_ASYNC_API_URL:http://localhost:9999}",
