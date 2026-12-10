@@ -19,7 +19,7 @@ services:
       - ./build:/usr/src/app/build
       - ./specmatic.yaml:/usr/src/app/specmatic.yaml:ro
       - ./specifications:/usr/src/app/specifications:ro
-      - "${SPECMATIC_LICENSE_DIR:?Set SPECMATIC_LICENSE_DIR to the Enterprise license directory}:/root/.specmatic:ro"
+      - "${SPECMATIC_LICENSE_DIR:-${HOME}/.specmatic}:/root/.specmatic:ro"
     depends_on:
       order-api:
         condition: service_healthy

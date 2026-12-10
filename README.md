@@ -41,24 +41,27 @@ sequenceDiagram
 
 ## Run the contract tests
 
-Requirements:
-- Docker Desktop with the Compose plugin.
-- Python 3.13 or later and [uv](https://docs.astral.sh/uv/)
-
-Install the Python dependencies:
+Use Docker with the Compose plugin and a Specmatic Enterprise license. Compose looks for the license
+in `$HOME/.specmatic` by default. Set `SPECMATIC_LICENSE_DIR` if you keep it elsewhere.
+Run from the repository root.
 
 ```shell
-uv sync --locked
+docker compose up --build --exit-code-from specmatic
 ```
 
-Run the contract test:
+Compose builds and starts the Order Service, waits for its health check, and returns the Specmatic
+suite's exit code. Remove the containers and volumes after the run:
+
+```shell
+docker compose down -v --remove-orphans
+```
+
+To run the same suite through pytest with automatic cleanup, use Python 3.13 or later and
+[uv](https://docs.astral.sh/uv/):
 
 ```shell
 uv run pytest -s tests/contract
 ```
-
-The contract test uses Docker Compose to build and start the Order Service alongside Specmatic,
-run the test suite, and clean up the containers and volumes afterward.
 
 ## HTML reports
 

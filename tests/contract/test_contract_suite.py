@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-COMPOSE_FILE = PROJECT_ROOT / "docker-compose.contract-test.yaml"
+COMPOSE_FILE = PROJECT_ROOT / "docker-compose.yaml"
 CONTRACT_TIMEOUT_SECONDS = 600
 
 
